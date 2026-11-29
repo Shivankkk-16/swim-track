@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swimming Tracker - SwimTrack</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarContainer"></div>
+    <div class="main-area">
+      <div id="topbarContainer" data-title="Swimming Activity Tracker"></div>
+      <main class="page-content">
+        <div id="pageAlert" class="alert d-none" role="alert"></div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-sm-6 col-lg-3">
+            <div class="stat-card">
+              <div class="stat-label">Total Distance</div>
+              <div class="stat-value mt-1" id="sumTotalDistance">0 m</div>
+              <div class="small text-muted mt-1"><span id="sumTotalSessions">0</span> total sessions</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="stat-card">
+              <div class="stat-label">Total Swimming Time</div>
+              <div class="stat-value mt-1" id="sumTotalTime">0 min</div>
+              <div class="small text-muted mt-1" id="sumTotalTimeFormatted">0h 0m</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="stat-card">
+              <div class="stat-label">Average Speed</div>
+              <div class="stat-value mt-1" id="sumAvgSpeed">0 m/min</div>
+              <div class="small text-muted mt-1"><span id="sumAvgSpeedKmh">0</span> km/h</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="stat-card">
+              <div class="stat-label">Weekly / Monthly Distance</div>
+              <div class="stat-value mt-1" id="sumWeeklyDistance">0 m</div>
+              <div class="small text-muted mt-1">Monthly: <span id="sumMonthlyDistance">0 m</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <div class="app-card">
+              <h5 id="sessionFormTitle" class="fw-bold mb-3" style="color: var(--navy-900);">Add Swimming Session</h5>
+              <form id="sessionForm" novalidate>
+                <input type="hidden" id="editingSessionId">
+                <div class="mb-3">
+                  <label for="sessionDate" class="form-label fw-medium">Swimming Date *</label>
+                  <input type="date" class="form-control" id="sessionDate" required>
+                </div>
+                <div class="mb-3">
+                  <label for="poolName" class="form-label fw-medium">Pool Name *</label>
+                  <input type="text" class="form-control" id="poolName" maxlength="120" placeholder="e.g., City Aquatic Center" required>
+                </div>
+                <div class="row g-2 mb-3">
+                  <div class="col-6">
+                    <label for="durationMinutes" class="form-label fw-medium">Duration (min) *</label>
+                    <input type="number" class="form-control" id="durationMinutes" min="1" max="600" placeholder="40" required>
+                  </div>
+                  <div class="col-6">
+                    <label for="distanceMeters" class="form-label fw-medium">Distance (m) *</label>
+                    <input type="number" class="form-control" id="distanceMeters" min="1" max="100000" placeholder="1000" required>
+                  </div>
+                </div>
+                <div class="row g-2 mb-3">
+                  <div class="col-7">
+                    <label for="swimmingStyle" class="form-label fw-medium">Swimming Style *</label>
+                    <select class="form-select" id="swimmingStyle" required>
+                      <option value="Freestyle">Freestyle</option>
+                      <option value="Backstroke">Backstroke</option>
+                      <option value="Breaststroke">Breaststroke</option>
+                      <option value="Butterfly">Butterfly</option>
+                      <option value="Individual Medley">Individual Medley</option>
+                    </select>
+                  </div>
+                  <div class="col-5">
+                    <label for="laps" class="form-label fw-medium">Laps *</label>
+                    <input type="number" class="form-control" id="laps" min="1" max="5000" placeholder="40" required>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label for="notes" class="form-label fw-medium">Notes</label>
+                  <textarea class="form-control" id="notes" rows="3" maxlength="1000" placeholder="How did the swim feel?"></textarea>
+                </div>
+                <div class="d-grid gap-2">
+                  <button type="submit" id="saveSessionBtn" class="btn btn-navy">
+                    <i class="bi bi-save me-1"></i> Save Activity
+                  </button>
+                  <button type="button" id="cancelEditBtn" class="btn btn-outline-secondary d-none">
+                    Cancel Edit
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-lg-8">
+            <div class="app-card">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0" style="color: var(--navy-900);">Swimming History</h5>
+                <a href="history.html" class="small fw-semibold" style="color: var(--aqua-600);">Filter by Day/Week/Month &rarr;</a>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Pool</th>
+                      <th>Style</th>
+                      <th>Distance</th>
+                      <th>Duration</th>
+                      <th>Laps</th>
+                      <th>Speed</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sessionsTableBody">
+                    <tr>
+                      <td colspan="8" class="text-center text-muted py-4">Loading activities...</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/swimming.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile - SwimTrack</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarContainer"></div>
+    <div class="main-area">
+      <div id="topbarContainer" data-title="Personal Profile"></div>
+      <main class="page-content">
+        <div id="pageAlert" class="alert d-none" role="alert"></div>
+
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <div class="app-card text-center">
+              <img id="avatarPreview" class="avatar-preview mb-3" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23E8F7FC'/%3E%3Ccircle cx='50' cy='38' r='16' fill='%230B2545'/%3E%3Cpath d='M22 84c4-16 18-24 28-24s24 8 28 24' fill='%230096C7'/%3E%3C/svg%3E" alt="Profile avatar">
+              <h5 id="profileCardName" class="fw-bold mb-1" style="color: var(--navy-900);">Swimmer</h5>
+              <p class="text-muted small mb-2">@<span id="profileCardUsername">user</span> &bull; <span id="profileCardEmail">email</span></p>
+              <span id="profileLevelBadge" class="badge badge-aqua rounded-pill px-3 py-2 mb-3">Beginner</span>
+
+              <div class="text-start mt-3 pt-3 border-top">
+                <label for="profilePicFile" class="form-label small fw-medium">Profile Picture (Optional)</label>
+                <input type="file" id="profilePicFile" class="form-control form-control-sm mb-2" accept="image/png,image/jpeg,image/webp">
+                <button type="button" id="removePicBtn" class="btn btn-sm btn-outline-secondary w-100">Remove Photo</button>
+                <div class="form-text">Recommended small image (&lt; 400 KB).</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-8">
+            <div class="app-card">
+              <h5 class="fw-bold mb-3" style="color: var(--navy-900);">Edit Personal Information</h5>
+              <form id="profileForm" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="fullName" class="form-label fw-medium">Full Name *</label>
+                    <input type="text" class="form-control" id="fullName" required minlength="2" maxlength="100">
+                  </div>
+                  <div class="col-md-6">
+                    <label for="age" class="form-label fw-medium">Age</label>
+                    <input type="number" class="form-control" id="age" min="5" max="120" placeholder="e.g., 21">
+                  </div>
+                  <div class="col-md-6">
+                    <label for="bodyWeightKg" class="form-label fw-medium">Body Weight (kg)</label>
+                    <input type="number" step="0.1" class="form-control" id="bodyWeightKg" min="20" max="300" placeholder="e.g., 68.5">
+                  </div>
+                  <div class="col-md-6">
+                    <label for="heightCm" class="form-label fw-medium">Height (cm)</label>
+                    <input type="number" step="0.1" class="form-control" id="heightCm" min="80" max="250" placeholder="e.g., 174">
+                  </div>
+                  <div class="col-md-6">
+                    <label for="experienceLevel" class="form-label fw-medium">Swimming Experience Level</label>
+                    <select class="form-select" id="experienceLevel">
+                      <option value="Beginner">Beginner</option>
+                      <option value="Intermediate">Intermediate</option>
+                      <option value="Advanced">Advanced</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="preferredPool" class="form-label fw-medium">Preferred Swimming Pool</label>
+                    <input type="text" class="form-control" id="preferredPool" maxlength="120" placeholder="e.g., City Aquatic Center">
+                  </div>
+                  <div class="col-12">
+                    <label for="swimmingGoal" class="form-label fw-medium">Main Swimming Goal</label>
+                    <input type="text" class="form-control" id="swimmingGoal" maxlength="255" placeholder="e.g., Swim 1,000m smoothly three times a week">
+                  </div>
+                </div>
+                <div class="mt-4 d-flex justify-content-end">
+                  <button type="submit" id="saveProfileBtn" class="btn btn-navy px-4">
+                    <i class="bi bi-save me-1"></i> Save Profile
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>
