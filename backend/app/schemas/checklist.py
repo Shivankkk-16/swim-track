@@ -27,6 +27,7 @@ class ChecklistItemDto(BaseModel):
     label: str
     displayOrder: int
     completed: bool
+    isCustom: bool = False
 
 
 class ChecklistResponse(BaseModel):

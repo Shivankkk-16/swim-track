@@ -26,6 +26,7 @@ def _build_response(user_id: int) -> ChecklistResponse:
             label=item["label"],
             displayOrder=item["display_order"],
             completed=bool(user_progress.get(item["id"], False)),
+            isCustom=item["owner_user_id"] is not None,
         )
         for item in visible_items
     ]

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Session History - SwimTrack</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarContainer"></div>
+    <div class="main-area">
+      <div id="topbarContainer" data-title="Swimming Session History"></div>
+      <main class="page-content">
+        <div id="pageAlert" class="alert d-none" role="alert"></div>
+
+        <div class="app-card mb-4">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div class="btn-group" role="group" aria-label="Timeframe filter" id="historyFilterGroup">
+              <button type="button" class="btn btn-navy btn-sm px-3 active" data-filter="all">All Time</button>
+              <button type="button" class="btn btn-outline-navy btn-sm px-3" data-filter="daily">Today</button>
+              <button type="button" class="btn btn-outline-navy btn-sm px-3" data-filter="weekly">Last 7 Days</button>
+              <button type="button" class="btn btn-outline-navy btn-sm px-3" data-filter="monthly">Last 30 Days</button>
+            </div>
+
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <select id="styleFilter" class="form-select form-select-sm" style="width: auto;">
+                <option value="">All Styles</option>
+                <option value="Freestyle">Freestyle</option>
+                <option value="Backstroke">Backstroke</option>
+                <option value="Breaststroke">Breaststroke</option>
+                <option value="Butterfly">Butterfly</option>
+                <option value="Individual Medley">Individual Medley</option>
+              </select>
+              <input type="search" id="poolSearch" class="form-control form-control-sm" style="width: 190px;" placeholder="Filter by pool...">
+              <a href="swimming.html" class="btn btn-aqua btn-sm px-3">
+                <i class="bi bi-plus-circle me-1"></i> Log Swim
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-sm-6 col-lg-3">
+            <div class="stat-card">
+              <div class="stat-label">Filtered Sessions</div>
+              <div class="stat-value mt-1" id="histCount">0</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="stat-card">
+              <div class="stat-label">Total Distance</div>
+              <div class="stat-value mt-1" id="histDistance">0 m</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="stat-card">
+              <div class="stat-label">Total Time</div>
+              <div class="stat-value mt-1" id="histDuration">0 min</div>
+              <div class="small text-muted mt-1" id="histDurationFormatted">0h 0m</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="stat-card">
+              <div class="stat-label">Average Speed</div>
+              <div class="stat-value mt-1" id="histAvgSpeed">0 m/min</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="app-card">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Pool</th>
+                  <th>Style</th>
+                  <th>Distance</th>
+                  <th>Duration</th>
+                  <th>Laps</th>
+                  <th>Avg Speed</th>
+                  <th>Notes</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody">
+                <tr>
+                  <td colspan="9" class="text-center text-muted py-4">Loading history...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/history.js"></script>
+</body>
+</html>

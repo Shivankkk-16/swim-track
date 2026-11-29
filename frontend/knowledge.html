@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swimming Guide - SwimTrack</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="public-navbar">
+    <div class="container d-flex align-items-center justify-content-between">
+      <a href="index.html" class="brand-mark">
+        <span class="brand-icon"><i class="bi bi-water"></i></span>
+        <span>SwimTrack</span>
+      </a>
+      <div class="d-flex align-items-center gap-2" id="guideNavActions">
+        <a href="index.html" class="btn btn-sm btn-link text-decoration-none text-secondary fw-medium">Home</a>
+        <a href="login.html" class="btn btn-sm btn-outline-navy px-3">Login</a>
+        <a href="signup.html" class="btn btn-sm btn-navy px-3">Sign Up</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero-section py-4">
+    <div class="container">
+      <span class="hero-badge"><i class="bi bi-book me-1"></i> Swimmer Knowledge Base</span>
+      <h1 class="h2 fw-bold mb-2" style="color: var(--navy-900);">Swimming Strokes, Benefits &amp; Essential Gear</h1>
+      <p class="text-secondary mb-0">
+        A practical reference for building smooth technique, staying safe in the pool, and getting the most out of every swim.
+      </p>
+    </div>
+  </section>
+
+  <main class="py-5">
+    <div class="container">
+      <h4 class="fw-bold mb-3" style="color: var(--navy-900);">1. The Five Core Swimming Styles</h4>
+      <div class="row g-3 mb-5">
+        <div class="col-md-6 col-lg-4">
+          <div class="stat-card">
+            <span class="badge badge-aqua rounded-pill mb-2">Freestyle (Front Crawl)</span>
+            <p class="small text-secondary mb-0">The fastest and most efficient stroke. Focus on a long body line, alternating high-elbow catch, steady flutter kick, and relaxed bilateral breathing.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="stat-card">
+            <span class="badge badge-navy rounded-pill mb-2">Backstroke</span>
+            <p class="small text-secondary mb-0">Swum on your back with continuous flutter kick and alternating arm pulls. Keep your head still, hips near the surface, and rotate through the shoulders.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="stat-card">
+            <span class="badge text-bg-light border rounded-pill mb-2">Breaststroke</span>
+            <p class="small text-secondary mb-0">A rhythmic, beginner-friendly stroke combining a symmetrical frog kick with an underwater heart-shaped pull and a deliberate forward glide.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-6">
+          <div class="stat-card">
+            <span class="badge badge-aqua rounded-pill mb-2">Butterfly</span>
+            <p class="small text-secondary mb-0">A powerful full-body stroke driven by an undulating dolphin kick (two kicks per arm cycle) and simultaneous over-water arm recovery.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-6">
+          <div class="stat-card">
+            <span class="badge badge-navy rounded-pill mb-2">Individual Medley (IM)</span>
+            <p class="small text-secondary mb-0">Combines all four competitive strokes in order: Butterfly, Backstroke, Breaststroke, and Freestyle—great for balanced endurance and technique.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="app-card h-100">
+            <h5 class="fw-bold mb-3" style="color: var(--navy-900);"><i class="bi bi-heart-pulse me-2 text-info"></i>Health &amp; Fitness Benefits</h5>
+            <ul class="list-unstyled mb-0 small text-secondary d-grid gap-2">
+              <li><i class="bi bi-check-circle-fill text-info me-2"></i><strong>Low-impact cardio:</strong> Buoyancy supports joints while improving heart and lung capacity.</li>
+              <li><i class="bi bi-check-circle-fill text-info me-2"></i><strong>Full-body strength:</strong> Engages core, back, shoulders, and legs simultaneously.</li>
+              <li><i class="bi bi-check-circle-fill text-info me-2"></i><strong>Breath control &amp; focus:</strong> Rhythmic breathing reduces stress and improves pacing.</li>
+              <li><i class="bi bi-check-circle-fill text-info me-2"></i><strong>Steady conditioning:</strong> Easy to scale duration, laps, and stroke variety week by week.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="app-card h-100">
+            <h5 class="fw-bold mb-3" style="color: var(--navy-900);"><i class="bi bi-bag-check me-2 text-info"></i>Essential Gear &amp; Safety Tips</h5>
+            <ul class="list-unstyled mb-0 small text-secondary d-grid gap-2">
+              <li><i class="bi bi-check2-square text-info me-2"></i><strong>Swimwear, goggles &amp; cap:</strong> Comfortable fit prevents leaks and reduces drag.</li>
+              <li><i class="bi bi-check2-square text-info me-2"></i><strong>Hydration bottle:</strong> Swimmers sweat in the pool too—keep water at the deck edge.</li>
+              <li><i class="bi bi-check2-square text-info me-2"></i><strong>Warm-up &amp; cool-down:</strong> Start with 5 minutes of easy laps and finish smoothly.</li>
+              <li><i class="bi bi-check2-square text-info me-2"></i><strong>Lane etiquette:</strong> Follow pool direction arrows and pause at the wall corners.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.SwimTrackAPI && window.SwimTrackAPI.getToken()) {
+        const actions = document.getElementById("guideNavActions");
+        if (actions) {
+          actions.innerHTML = `
+            <a href="dashboard.html" class="btn btn-sm btn-navy px-3">
+              <i class="bi bi-speedometer2 me-1"></i> Back to Dashboard
+            </a>
+          `;
+        }
+      }
+    });
+  </script>
+</body>
+</html>
